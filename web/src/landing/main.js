@@ -10,7 +10,26 @@ import { Wall } from './wall.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const hosted = import.meta.env.MODE === 'landing';
 fill();
+if (!hosted) {
+  $$('[data-editor]').forEach((link) => { link.href = link.dataset.editor; link.textContent = link.dataset.localLabel; });
+}
+
+// Clipboard is an enhancement: the visible commands can always be selected.
+$$('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
+  const code = document.getElementById(button.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    $('#copy-status').textContent = 'Command copied.';
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+  } catch {
+    const selection = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(code); selection.removeAllRanges(); selection.addRange(range);
+    $('#copy-status').textContent = 'Command selected. Use your browser’s Copy command.';
+  }
+}));
 
 // ---------- hero ----------
 const COPY = { bloom: ['Harbour Gallery', 'Night bloom', 'An exhibition of living light', '14-30 June'], planet: ['Fjord Film Week', 'See it big', 'New films, every night', '3-9 May'], glass: ['Nova One', 'Hear the quiet', 'Wireless, weightless, yours', '$249'], silk: ['Maison Ilo', 'Wear it soft', 'The new collection', 'In store now'], tide: ['Halden Run Club', 'Find your pace', 'All levels welcome', 'Every Sunday'] };
@@ -68,7 +87,7 @@ async function stack() {
 }
 
 // ---------- design from a sentence ----------
-const brain = fetch('/api/brain').then((r) => r.json()).catch(() => ({ claude: false }));
+const brain = hosted ? Promise.resolve({ claude: false }) : fetch('/api/brain').then((r) => r.json()).catch(() => ({ claude: false }));
 async function read(text) { if ((await brain).claude) { try { const r = await fetch('/api/brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); if (r.ok) return tidy(await r.json()); } catch { /* offline reader below */ } } return tidy(readBrief(text)); }
 function design() {
   const form = $('#brief'), ta = $('#want'), out = $('#proofs'), note = $('#taken'); let run = 0;
@@ -77,8 +96,28 @@ function design() {
     try {
       const b = await read(text); await prep(b.art); if (me !== run) return;
       const r = walls[size].ratio, specs = layoutsFor(b, r).slice(0, 3).map((id) => compose(id, b, r)); await Promise.all(specs.map(ready)); if (me !== run) return;
-      out.dataset.size = size; out.replaceChildren(...specs.map((s, i) => { const c = document.createElement('canvas'), k = (size === 'gallery' ? 640 : i ? 800 : 1400) / s.w; c.width = Math.round(s.w * k); c.height = Math.round(s.h * k); paint(s, c.getContext('2d'), k); const f = document.createElement('button'); f.type = 'button'; f.className = 'card'; f.style.setProperty('--i', i); f.setAttribute('aria-label', `Open design ${i + 1} for ${b.name} in the editor`); f.append(c, Object.assign(document.createElement('span'), { textContent: 'Open in editor' })); f.addEventListener('click', () => { sessionStorage.setItem('peel-design', JSON.stringify({ brief: b, layout: s.id, wall: size })); location.href = '/app.html?open=design'; }); return f; }));
-      window.__printMs = Math.round(performance.now() - t0); window.__brief = b; note.textContent = b.source === 'claude' ? 'Written by Claude. Pick one to edit it.' : 'Pick one to edit it. Every word stays text.';
+      out.dataset.size = size; out.replaceChildren(...specs.map((s, i) => {
+        const c = document.createElement('canvas'), k = (size === 'gallery' ? 640 : i ? 800 : 1400) / s.w;
+        c.width = Math.round(s.w * k); c.height = Math.round(s.h * k); paint(s, c.getContext('2d'), k);
+        const f = document.createElement('button'); f.type = 'button'; f.className = 'card'; f.style.setProperty('--i', i);
+        f.setAttribute('aria-label', `${hosted ? 'Download' : 'Open'} design ${i + 1} for ${b.name}${hosted ? ' as PNG' : ' in the editor'}`);
+        f.append(c, Object.assign(document.createElement('span'), { textContent: hosted ? 'Download PNG' : 'Open in editor' }));
+        f.addEventListener('click', () => {
+          if (hosted) {
+            c.toBlob((blob) => {
+              if (!blob) { note.textContent = 'Could not download this preview. Please try again.'; return; }
+              const a = document.createElement('a'), url = URL.createObjectURL(blob);
+              a.href = url; a.download = `peel-design-${i + 1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+              note.textContent = 'PNG downloaded. Run the local app to work with editable layers.';
+            }, 'image/png');
+            return;
+          }
+          sessionStorage.setItem('peel-design', JSON.stringify({ brief: b, layout: s.id, wall: size })); location.href = '/app.html?open=design';
+        });
+        return f;
+      }));
+      window.__printMs = Math.round(performance.now() - t0); window.__brief = b;
+      note.textContent = hosted ? 'Made in your browser with the built-in reader. Select a design to download a PNG.' : b.source === 'claude' ? 'Written by Claude. Pick one to edit it.' : 'Pick one to edit it. Every word stays text.';
     } catch (e) { note.textContent = e.message; } finally { if (me === run) form.classList.remove('busy'); }
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); const t = ta.value.trim(); if (t.length < 2) { ta.focus(); note.textContent = 'Describe the poster first.'; return; } make(t.slice(0, 600)); if (innerWidth < 821) out.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); });
@@ -94,4 +133,4 @@ if (!calm.matches && matchMedia('(hover: hover) and (pointer: fine)').matches) f
 
 hero().catch((e) => { console.error(e); $('.hero').classList.add('up'); });
 stack(); design();
-if ('serviceWorker' in navigator && location.port !== '5173') navigator.serviceWorker.register('/sw.js').catch(() => {});
+if (!hosted && 'serviceWorker' in navigator && location.port !== '5173') navigator.serviceWorker.register('/sw.js').catch(() => {});

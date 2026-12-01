@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:landing": "vite build --mode landing",
+    "preview:landing": "vite preview --host 127.0.0.1 --outDir .artifacts/landing",
     "check": "node ../tools/check.mjs",
     "check:phone": "node ../tools/check.mjs --phone",
     "demo": "node ../tools/demo.mjs"

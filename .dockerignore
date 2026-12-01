@@ -1,0 +1,16 @@
+.git
+.venv
+.artifacts
+**/.artifacts
+data
+**/node_modules
+**/dist
+**/dist-landing
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+*.pem
+*.key
+*.log
+web/public/media/peel-demo.mp4

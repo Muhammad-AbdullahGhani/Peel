@@ -4,9 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Peel: edit any poster, right in the photo</title>
-  <meta name="description" content="Peel reads a photographed poster, lifts it into layers you can edit, and prints your changes back into the same photo." />
+  <meta name="description" content="Turn a photographed poster into editable layers with Peel. Explore the workflow, watch the demo, and run the full editor locally with Docker. No API key required." />
+  <meta property="og:title" content="Peel: edit any poster, right in the photo" />
+  <meta property="og:description" content="From a flat photo to editable layers. Explore Peel and run the full poster editor on your own computer with Docker." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/media/editor.jpg" />
   <meta name="theme-color" content="#e6e2f5" />
-  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="icon" href="/icons/icon.svg" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 </head>
@@ -15,7 +18,7 @@
   <header class="nav">
     <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
     <nav aria-label="Main"><a href="#editor">Editor</a><a href="#layers">Layers</a><a href="#design">Design</a><a href="#tools">Tools</a></nav>
-    <div><a class="btn line" href="#design">Design a poster</a><a class="btn" href="/app.html">Open the editor</a></div>
+    <div><a class="btn line" href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">Source code</a><a class="btn" href="#install" data-editor="/app.html" data-local-label="Open the editor">Run locally</a></div>
   </header>
 
   <main id="main">
@@ -23,10 +26,15 @@
       <canvas id="wall" aria-label="A poster hanging on a wall. Drag its top corner to peel it off."></canvas>
       <div class="say">
         <h1>Edit any poster, right in the photo</h1>
-        <p>Peel lifts a photographed poster into layers, then prints your changes back where it hangs.</p>
-        <div class="go"><a class="btn big" href="/app.html">Open a photo</a><a class="btn big glass" href="/app.html?sample=studio">Try a sample</a></div>
+        <p>Lift a photo into editable layers. Change the words, artwork and background, then put it back.</p>
+        <div class="go"><a class="btn big" href="#install" data-editor="/app.html" data-local-label="Open a photo">Run with Docker</a><a class="btn big glass" href="#demo">Watch the demo</a></div>
       </div>
       <form class="bar" onsubmit="return false"><label class="sr" for="say">Type a headline onto the poster</label><input id="say" maxlength="40" autocomplete="off" placeholder="Type on the poster" /><span class="arts" id="arts" role="group" aria-label="Artwork"></span><button type="button" id="peel"><i data-i="arrow-right"></i>Peel</button></form>
+    </section>
+
+    <section class="intro" aria-label="About Peel">
+      <p>A poster editor that starts<br>where the design file ends.</p>
+      <div><p>For designers, students and anyone updating a poster from a photograph. Work with an existing poster, or start from a short brief.</p><p class="availability">Explore the browser previews here. Run the complete photo editor on your computer with Docker, using your CPU and no API key.</p></div>
     </section>
 
     <section class="studio" id="editor">
@@ -46,7 +54,7 @@
         <textarea id="want" rows="4" maxlength="600" placeholder="Film festival called Fjord Film Week, 3 to 9 May, tickets $18"></textarea>
         <fieldset><legend class="sr">Format</legend><label><input type="radio" name="size" value="studio" checked /><span><i class="f1"></i>Landscape</span></label><label><input type="radio" name="size" value="billboard" /><span><i class="f2"></i>Billboard</span></label><label><input type="radio" name="size" value="gallery" /><span><i class="f3"></i>Portrait</span></label></fieldset>
         <button class="btn white big" type="submit">Design it</button>
-        <p id="taken" role="status">Every word stays editable.</p>
+        <p id="taken" role="status">Browser preview. Download a design, or edit its layers in the local app.</p>
       </form>
       <div id="proofs" aria-live="polite"></div>
     </section>
@@ -54,11 +62,42 @@
     <section class="tools" id="tools">
       <h2>The parts that usually take an afternoon</h2>
       <div class="bento">
-        <article class="t1"><div><h3>Finds the poster</h3><p>Corners are detected for you. Drag them, or the sides, if you disagree.</p></div><img src="/media/frame.jpg" loading="lazy" alt="A billboard photo with the detected frame drawn around the poster" /></article>
-        <article class="t2"><div><h3>Matches the type</h3><p>Font, colour, slant and size are read off the photo.</p></div><img src="/media/style.jpg" loading="lazy" alt="The style panel showing the matched font" /></article>
+        <article class="t1"><div><h3>Finds the poster</h3><p>Suggests a frame around the poster. Drag the corners or sides to correct it before editing.</p></div><img src="/media/frame.jpg" loading="lazy" alt="A billboard photo with the detected frame drawn around the poster" /></article>
+        <article class="t2"><div><h3>Matches the type</h3><p>Estimates colour, slant and size, and picks a nearby built-in font. Fine-tune the result yourself.</p></div><img src="/media/style.jpg" loading="lazy" alt="The style panel showing the matched font" /></article>
         <article class="t3"><div><h3>Reviews the design</h3><p>Contrast, reading distance, margins. One click fixes each.</p></div><img src="/media/advice.jpg" loading="lazy" alt="The advice panel listing two problems with fix buttons" /></article>
         <article class="t4"><div><h3>Replaces backgrounds</h3><p>Colour, gradient, artwork or your own picture, under the same light.</p></div><img src="/media/back.jpg" loading="lazy" alt="The same poster with a new background" /></article>
       </div>
+    </section>
+
+    <section class="walkthrough" id="demo">
+      <div class="section-copy"><h2>See the whole workflow</h2><p>A recorded walkthrough of the working editor, from opening a poster to applying changes back to the photo.</p></div>
+      <video id="demo-video" controls playsinline preload="none" poster="/media/editor.jpg" width="1440" height="900" aria-label="Recorded walkthrough of the Peel poster editor">
+        <source src="/media/peel-demo.mp4" type="video/mp4" />
+        Your browser cannot play this video. <a href="/media/peel-demo.mp4">Download the walkthrough</a>.
+      </video>
+      <ol class="workflow"><li><h3>Open a photo</h3><p>Upload a poster photo or choose a built-in sample. Adjust the detected frame.</p></li><li><h3>Peel and edit</h3><p>Separate layers, change text and artwork, and check readability with the advice tools.</p></li><li><h3>Apply and export</h3><p>Put the edited poster back into the photo and export your result.</p></li></ol>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="install-intro"><h2 id="install-title">Your computer.<br>Your poster studio.</h2><p>The full editor runs locally in Docker. Photo processing stays on your machine. No account, GPU or API key is required.</p><a class="text-link" href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">Browse the source on GitHub</a></div>
+      <div class="setup">
+        <ol>
+          <li><h3>Install Docker and get Peel</h3><p>Install <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener">Docker Desktop</a> and start it. Use Linux containers. Then clone the project with Git:</p><div class="command"><button type="button" data-copy="clone-command" aria-label="Copy download commands">Copy</button><pre id="clone-command"><code>git clone https://github.com/Muhammad-AbdullahGhani/Peel.git
+cd Peel</code></pre></div><p class="setup-note">Prefer downloading? <a href="https://github.com/Muhammad-AbdullahGhani/Peel/archive/refs/heads/main.zip">Get the source ZIP</a>, extract it, and open a terminal in the folder containing <code>compose.yaml</code>.</p></li>
+          <li><h3>Build and start the editor</h3><div class="command"><button type="button" data-copy="start-command" aria-label="Copy Docker start command">Copy</button><pre id="start-command"><code>docker compose up --build -d</code></pre></div><p class="setup-note">The first build downloads dependencies and OCR models, so allow several minutes and an internet connection. Later starts reuse the image.</p></li>
+          <li><h3>Open Peel in your browser</h3><p>Visit <a href="http://localhost:8080/app.html" target="_blank" rel="noopener">http://localhost:8080/app.html</a> after startup. Try a built-in sample first, then open your own photo.</p><div class="command"><button type="button" data-copy="stop-command" aria-label="Copy Docker stop command">Copy</button><pre id="stop-command"><code>docker compose down</code></pre></div><p class="setup-note">Use this command to stop Peel. Photo sessions are temporary and clear when the app restarts, so export your work first.</p></li>
+        </ol>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">A few things to know</h2>
+      <details><summary>What works on this website?</summary><p>The peelable hero poster, layer preview, before-and-after slider and brief-to-design previews run in your browser. Download generated previews as PNGs. Uploading photos and editing their layers requires the local Docker app.</p></details>
+      <details><summary>Do I need to pay for an AI API?</summary><p>No API key is required for local photo processing or the built-in brief reader. You can optionally set <code>ANTHROPIC_API_KEY</code> in a local <code>.env</code> file to let Claude read briefs and text edit requests. That optional service requires your own key and may incur API charges.</p></details>
+      <details><summary>Do my photos leave my computer?</summary><p>In the default Docker setup, photos are processed locally and the app is available only on your computer. If you enable Claude, your written briefs or text edit requests and relevant text lines are sent to Anthropic. Photos and edits are not stored on this landing page.</p></details>
+      <details><summary>How reliable is photo editing?</summary><p>This is an experimental project. Frame detection was correct on 3 of 8 unseen photos in the current test set; adjust the corners when needed. Complex artwork can hide letters, extraction can take around 15 seconds, and font matching chooses from the bundled fonts. Start with the included samples.</p></details>
+      <details><summary>What if the app does not start?</summary><p>Check that Docker Desktop is running in Linux container mode, then run <code>docker compose logs -f peel</code> in the project folder. If port 8080 is occupied, copy <code>.env.example</code> to <code>.env</code>, change <code>PEEL_PORT</code> to <code>8081</code>, run the start command again, and open <code>http://localhost:8081/app.html</code>.</p></details>
     </section>
 
     <section class="proof">
@@ -69,11 +108,11 @@
 
   <footer>
     <div class="glow" aria-hidden="true"></div>
-    <div class="cta"><h2>Have a photo of a poster?</h2><a class="btn big" href="/app.html">Open the editor</a></div>
+    <div class="cta"><h2>Give that poster another life.</h2><a class="btn big" href="#install" data-editor="/app.html" data-local-label="Open the editor">Set up Peel locally</a></div>
     <div class="cols">
       <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
-      <div><b>Editor</b><a href="/app.html">Open a photo</a><a href="/app.html?sample=studio">Exhibition sample</a><a href="/app.html?sample=billboard">Billboard sample</a><a href="/app.html?sample=gallery">Film sample</a></div>
-      <div><b>Page</b><a href="#layers">Layers</a><a href="#design">Design from a prompt</a><a href="#tools">Tools</a></div>
+      <div><b>Get started</b><a href="#install">Docker setup</a><a href="#demo">Watch the walkthrough</a><a href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">GitHub repository</a><a href="#faq">Questions and limits</a></div>
+      <div><b>Explore</b><a href="#editor">The editor</a><a href="#layers">Layers</a><a href="#design">Design from a prompt</a><a href="#tools">Tools</a></div>
       <div><b>Credits</b><span>Artwork and studio walls rendered for Peel. Brands shown are invented.</span><a href="https://commons.wikimedia.org/w/index.php?curid=192694555" target="_blank" rel="noopener">Billboard photo: Captain Galaxy, CC BY 4.0, edited</a></div>
     </div>
   </footer>
