@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Peel editor</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0c0b10" />
+  <link rel="icon" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+</head>
+<body data-step="start">
+  <header id="bar">
+    <div class="l"><a class="brand" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#f4f1fb" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#9b7bff" /></svg></a><button class="restart pill"><i data-i="caret-left"></i>Back</button><button id="undo" class="sq edit-only" aria-label="Undo" title="Undo" disabled><i data-i="arrow-u-up-left"></i></button><button id="redo" class="sq edit-only" aria-label="Redo" title="Redo" disabled><i data-i="arrow-u-up-right"></i></button></div>
+    <nav class="tools edit-only" aria-label="Tools">
+      <button id="select" aria-pressed="true" title="Select"><i data-i="cursor"></i><span>Select</span></button><button id="mark" aria-pressed="false" title="Mark text that was missed"><i data-i="selection-plus"></i><span>Mark text</span></button><button id="add" aria-pressed="false" title="Add text"><i data-i="text-t"></i><span>Text</span></button>
+      <button data-tray="objects" aria-expanded="false" title="Insert"><i data-i="shapes"></i><span>Insert</span></button><button data-tray="back" aria-expanded="false" title="Background"><i data-i="paint-bucket"></i><span>Background</span></button><button data-tray="advice" aria-expanded="false" title="Advice"><i data-i="lightbulb"></i><span>Advice</span></button>
+    </nav>
+    <div class="r"><button id="back" class="cta edit-only"><i data-i="export"></i>Apply to photo</button><button id="edit-more" class="pill result-only"><i data-i="pencil-simple"></i>Keep editing</button></div>
+  </header>
+
+  <aside id="panel-edit" class="side left"><h2>Layers</h2><p id="empty" hidden>No text was read. Choose Mark text and draw a box around it.</p><ul id="items"></ul></aside>
+
+  <main id="view">
+    <canvas id="stage" aria-label="The poster, opened into layers"></canvas>
+    <div id="corners"><img alt="Your photo" draggable="false" /><svg aria-hidden="true"></svg><button></button><button></button><button></button><button></button><canvas hidden></canvas></div>
+    <div id="compare"><img id="before" alt="Before" /><img id="after" alt="After" /><i></i><b>Before</b><b>After</b><input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare before and after" /></div>
+    <div id="dock" class="edit-only"><label><i data-i="stack"></i><span class="sr">Layer spread</span><input id="spread" type="range" min="0" max="100" value="35" /></label><button id="front"><i data-i="perspective"></i><span>Face on</span></button><button id="boxes" aria-pressed="true"><i data-i="bounding-box"></i><span>Text boxes</span></button></div>
+    <div id="band"></div>
+  </main>
+
+  <aside id="tray" class="side right">
+    <div class="tabs" role="tablist"><button data-tab="style" role="tab">Style</button><button data-tab="objects" role="tab">Insert</button><button data-tab="back" role="tab">Background</button><button data-tab="advice" role="tab">Advice</button></div>
+    <div class="scroll">
+      <div data-for="style"><p class="hint" id="nosel">Select a layer to change its type, colour and size.</p><div id="style"></div></div>
+      <div data-for="objects"><h3>Shapes</h3><div class="pick" id="shapes"></div><h3>Icons</h3><div class="pick" id="icons"></div><h3>Picture</h3><label class="drop"><i data-i="image"></i>Add a picture<input id="pic" type="file" accept="image/jpeg,image/png,image/webp" /></label><label class="tick"><input id="piccut" type="checkbox" checked /><span></span>Remove its background</label></div>
+      <div data-for="back"><h3>Background</h3><div class="seg" id="backkind"><button data-b="original">Original</button><button data-b="color">Colour</button><button data-b="gradient">Gradient</button><button data-b="image">Picture</button></div><div class="row"><label><span>Colour</span><input id="ba" type="color" value="#4a2a86" /></label><label id="bbw"><span>Second</span><input id="bb" type="color" value="#ff7fb4" /></label><label id="bgw"><span>Angle</span><input id="bang" type="range" min="0" max="360" value="135" /></label></div><div id="artpick"></div><label class="drop" id="bpw"><i data-i="image"></i>Choose a picture<input id="bpic" type="file" accept="image/jpeg,image/png,image/webp" /></label><h3>Main picture</h3><button id="subject" class="wide"><i data-i="scan"></i>Lift it off the background</button><p class="hint">A segmentation network on this computer finds it.</p></div>
+      <div data-for="advice"><label class="field"><span>Height of the real poster</span><span class="unit"><input id="feet" type="number" min="1" max="60" step="0.5" value="3" />ft</span></label><ol id="advice"></ol></div>
+    </div>
+    <form id="tell"><p id="told" role="status">What should change?</p><div><label class="sr" for="tell-in">Tell it what to change</label><input id="tell-in" maxlength="300" autocomplete="off" placeholder="Change the price to $15" /><button type="submit" aria-label="Apply"><i data-i="paper-plane-tilt"></i></button></div></form>
+  </aside>
+
+  <aside id="panel-corners" class="side right"><h2>Frame the poster</h2><p id="corner-help">Drag the corners, the sides, or the whole frame.</p><button id="peel" class="cta big">Open poster</button><button id="next-guess" class="wide">Try another area</button></aside>
+  <aside id="panel-result" class="side right"><h2>Ready to export</h2><p>Drag across the photo to compare.</p><a id="dl-photo" class="cta big" download="poster-in-photo.jpg"><i data-i="download-simple"></i>Photo</a><a id="dl-pdf" class="wide" download="poster.pdf">Poster, PDF</a><a id="dl-png" class="wide" download="poster.png">Poster, PNG</a><button id="dl-print" class="wide" hidden>Print file, 6000 px</button></aside>
+
+  <section id="start">
+    <div class="card">
+      <div class="copy">
+        <h1>Open a photo of any poster</h1>
+        <p>Peel finds it, straightens it and turns everything printed on it into layers you can edit.</p>
+        <label class="cta big"><i data-i="upload-simple"></i>Choose a photo<input id="file" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+        <button id="live" type="button" class="ghost"><i data-i="camera"></i>Use the camera</button><input id="camera" type="file" accept="image/*" capture="environment" hidden />
+        <a class="ghost" href="/#design"><i data-i="sparkle"></i>Design a new one</a>
+      </div>
+      <div class="samples" aria-label="Samples"><button data-sample="/samples/studio.jpg"><img src="/samples/studio-s.jpg" alt="Sample: exhibition poster on a studio wall" /></button><button data-sample="/samples/billboard.jpg"><img src="/samples/billboard-s.jpg" alt="Sample: product billboard" /></button><button data-sample="/samples/gallery.jpg"><img src="/samples/gallery-s.jpg" alt="Sample: framed film poster" /></button></div>
+    </div>
+    <small>Photos stay on this computer. Drop one anywhere on this page.</small>
+  </section>
+
+  <div id="cam" hidden role="dialog" aria-label="Camera"><video playsinline muted></video><canvas></canvas><p role="status"></p><div><button class="shut pill">Cancel</button><button class="snap" aria-label="Take the photo"></button><button class="flip pill">Flip</button></div></div>
+  <div id="busy" role="status"><span></span></div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

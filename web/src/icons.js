@@ -1,0 +1,5 @@
+// Phosphor icons, inlined so they take the text colour. <i data-i="name"> becomes the icon.
+const raw = import.meta.glob('/node_modules/@phosphor-icons/core/assets/regular/{cursor,text-t,text-aa,plus,shapes,image,palette,sparkle,magic-wand,stack,eye,eye-slash,arrow-u-up-left,arrow-u-up-right,caret-left,caret-right,export,frame-corners,bounding-box,scan,camera,upload-simple,cube,perspective,text-b,text-italic,text-align-left,text-align-center,text-align-right,trash,arrow-counter-clockwise,download-simple,sliders-horizontal,paint-bucket,paper-plane-tilt,lightbulb,check,x,crop,devices,house,arrow-right,pencil-simple,selection-plus,hand-pointing,arrows-left-right}.svg', { query: '?raw', import: 'default', eager: true });
+const I = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k.match(/regular\/(.+)\.svg/)[1], v.replace('<svg ', '<svg aria-hidden="true" width="1em" height="1em" ')]));
+export const icon = (n) => I[n] || '';
+export function fill(root = document) { root.querySelectorAll('i[data-i]').forEach((e) => { if (!e.firstChild) e.innerHTML = icon(e.dataset.i); }); }

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+rapidocr
+onnxruntime
+opencv-python-headless
+numpy
+pillow
+anthropic

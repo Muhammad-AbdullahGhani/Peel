@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Peel: edit any poster, right in the photo</title>
+  <meta name="description" content="Peel reads a photographed poster, lifts it into layers you can edit, and prints your changes back into the same photo." />
+  <meta name="theme-color" content="#e6e2f5" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
+    <nav aria-label="Main"><a href="#editor">Editor</a><a href="#layers">Layers</a><a href="#design">Design</a><a href="#tools">Tools</a></nav>
+    <div><a class="btn line" href="#design">Design a poster</a><a class="btn" href="/app.html">Open the editor</a></div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <canvas id="wall" aria-label="A poster hanging on a wall. Drag its top corner to peel it off."></canvas>
+      <div class="say">
+        <h1>Edit any poster, right in the photo</h1>
+        <p>Peel lifts a photographed poster into layers, then prints your changes back where it hangs.</p>
+        <div class="go"><a class="btn big" href="/app.html">Open a photo</a><a class="btn big glass" href="/app.html?sample=studio">Try a sample</a></div>
+      </div>
+      <form class="bar" onsubmit="return false"><label class="sr" for="say">Type a headline onto the poster</label><input id="say" maxlength="40" autocomplete="off" placeholder="Type on the poster" /><span class="arts" id="arts" role="group" aria-label="Artwork"></span><button type="button" id="peel"><i data-i="arrow-right"></i>Peel</button></form>
+    </section>
+
+    <section class="studio" id="editor">
+      <div class="head"><h2>A flat photo becomes a working file</h2><p>Text, artwork and background come apart on a real canvas. Pick a layer, change it, move it, hide it.</p></div>
+      <div class="shot"><img src="/media/editor.jpg" width="2160" height="1290" loading="lazy" alt="The Peel editor with a poster open: layers on the left, the poster in the middle, type controls on the right" /></div>
+    </section>
+
+    <section class="layers" id="layers">
+      <div class="copy"><h2>Peeled apart, layer by layer</h2><p>Drag to turn it. Pull the slider to open and close the stack.</p><label><span class="sr">Layer spread</span><input id="open" type="range" min="0" max="100" value="70" /></label></div>
+      <div id="stack" role="img" aria-label="A poster separated into background, artwork and text layers"><div></div></div>
+    </section>
+
+    <section class="design" id="design">
+      <form id="brief">
+        <h2>Or describe one and watch it get made</h2>
+        <label class="sr" for="want">What is the poster for?</label>
+        <textarea id="want" rows="4" maxlength="600" placeholder="Film festival called Fjord Film Week, 3 to 9 May, tickets $18"></textarea>
+        <fieldset><legend class="sr">Format</legend><label><input type="radio" name="size" value="studio" checked /><span><i class="f1"></i>Landscape</span></label><label><input type="radio" name="size" value="billboard" /><span><i class="f2"></i>Billboard</span></label><label><input type="radio" name="size" value="gallery" /><span><i class="f3"></i>Portrait</span></label></fieldset>
+        <button class="btn white big" type="submit">Design it</button>
+        <p id="taken" role="status">Every word stays editable.</p>
+      </form>
+      <div id="proofs" aria-live="polite"></div>
+    </section>
+
+    <section class="tools" id="tools">
+      <h2>The parts that usually take an afternoon</h2>
+      <div class="bento">
+        <article class="t1"><div><h3>Finds the poster</h3><p>Corners are detected for you. Drag them, or the sides, if you disagree.</p></div><img src="/media/frame.jpg" loading="lazy" alt="A billboard photo with the detected frame drawn around the poster" /></article>
+        <article class="t2"><div><h3>Matches the type</h3><p>Font, colour, slant and size are read off the photo.</p></div><img src="/media/style.jpg" loading="lazy" alt="The style panel showing the matched font" /></article>
+        <article class="t3"><div><h3>Reviews the design</h3><p>Contrast, reading distance, margins. One click fixes each.</p></div><img src="/media/advice.jpg" loading="lazy" alt="The advice panel listing two problems with fix buttons" /></article>
+        <article class="t4"><div><h3>Replaces backgrounds</h3><p>Colour, gradient, artwork or your own picture, under the same light.</p></div><img src="/media/back.jpg" loading="lazy" alt="The same poster with a new background" /></article>
+      </div>
+    </section>
+
+    <section class="proof">
+      <div class="head"><h2>Same wall, same light, new poster</h2><p>Only the poster changes. Shadows, texture and perspective stay.</p></div>
+      <div id="wipe"><img src="/media/after.jpg" loading="lazy" draggable="false" alt="The poster after editing" /><img class="old" src="/media/before.jpg" loading="lazy" draggable="false" alt="The poster before editing" /><i aria-hidden="true"></i><label><span class="sr">Compare before and after</span><input type="range" min="0" max="100" value="55" /></label></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="cta"><h2>Have a photo of a poster?</h2><a class="btn big" href="/app.html">Open the editor</a></div>
+    <div class="cols">
+      <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
+      <div><b>Editor</b><a href="/app.html">Open a photo</a><a href="/app.html?sample=studio">Exhibition sample</a><a href="/app.html?sample=billboard">Billboard sample</a><a href="/app.html?sample=gallery">Film sample</a></div>
+      <div><b>Page</b><a href="#layers">Layers</a><a href="#design">Design from a prompt</a><a href="#tools">Tools</a></div>
+      <div><b>Credits</b><span>Artwork and studio walls rendered for Peel. Brands shown are invented.</span><a href="https://commons.wikimedia.org/w/index.php?curid=192694555" target="_blank" rel="noopener">Billboard photo: Captain Galaxy, CC BY 4.0, edited</a></div>
+    </div>
+  </footer>
+  <script type="module" src="/src/landing/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Local environments, dependencies, builds and uploaded photos
+.venv/
+web/node_modules/
+web/dist/
+data/
+.artifacts/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
