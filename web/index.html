@@ -17,7 +17,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
-    <nav aria-label="Main"><a href="#editor">Editor</a><a href="#layers">Layers</a><a href="#design">Design</a><a href="#tools">Tools</a></nav>
+    <nav aria-label="Main"><a href="#editor">Editor</a><a href="#layers">Layers</a><a href="#design">Design</a><a href="#tools">Tools</a><a href="#tech-stack">Tech stack</a></nav>
     <div><a class="btn line" href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">Source code</a><a class="btn" href="#install" data-editor="/app.html" data-local-label="Open the editor">Run locally</a></div>
   </header>
 
@@ -78,6 +78,37 @@
       <ol class="workflow"><li><h3>Open a photo</h3><p>Upload a poster photo or choose a built-in sample. Adjust the detected frame.</p></li><li><h3>Peel and edit</h3><p>Separate layers, change text and artwork, and check readability with the advice tools.</p></li><li><h3>Apply and export</h3><p>Put the edited poster back into the photo and export your result.</p></li></ol>
     </section>
 
+    <section class="tech-stack" id="tech-stack" aria-labelledby="stack-title">
+      <div class="section-copy"><h2 id="stack-title">The engineering behind the peel</h2><p>Browser graphics, computer vision and local neural models work together to turn a photograph into something you can edit.</p></div>
+      <div class="stack-grid">
+        <article>
+          <i data-i="cube" aria-hidden="true"></i>
+          <h3>An interactive browser editor</h3>
+          <p class="stack-names">JavaScript · Vite · Three.js · WebGL · Canvas 2D</p>
+          <p>Three.js and custom GLSL shaders curl the paper and light the poster. Canvas 2D renders editable typography, artwork and design previews.</p>
+        </article>
+        <article>
+          <i data-i="frame-corners" aria-hidden="true"></i>
+          <h3>Computer vision for the photograph</h3>
+          <p class="stack-names">OpenCV · NumPy · Pillow</p>
+          <p>Detect the frame, correct perspective, separate printed elements and blend edits back into the original photo, preserving its lighting and texture.</p>
+        </article>
+        <article>
+          <i data-i="scan" aria-hidden="true"></i>
+          <h3>Neural models running locally</h3>
+          <p class="stack-names">RapidOCR · PP-OCRv6 · U²-Net · ONNX Runtime</p>
+          <p>RapidOCR detects and reads lettering. U²-Net finds the main subject for background removal. ONNX Runtime runs model inference on the CPU.</p>
+        </article>
+        <article>
+          <i data-i="devices" aria-hidden="true"></i>
+          <h3>From a web API to your desktop</h3>
+          <p class="stack-names">Python · FastAPI · Uvicorn · Docker Compose · Vercel</p>
+          <p>FastAPI serves the editor and image-processing API through Uvicorn. Docker packages the full app; Vercel serves this static showcase.</p>
+        </article>
+      </div>
+      <aside class="stack-optional" aria-label="Optional language model integration"><i data-i="magic-wand" aria-hidden="true"></i><div><h3>Claude, when you want it</h3><p>The optional Anthropic API integration reads design briefs and text edit requests. The built-in brief reader and local vision pipeline work without an API key.</p></div><span>Optional integration</span></aside>
+    </section>
+
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="install-intro"><h2 id="install-title">Your computer.<br>Your poster studio.</h2><p>The full editor runs locally in Docker. Photo processing stays on your machine. No account, GPU or API key is required.</p><a class="text-link" href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">Browse the source on GitHub</a></div>
       <div class="setup">
@@ -112,7 +143,7 @@ cd Peel</code></pre></div><p class="setup-note">Prefer downloading? <a href="htt
     <div class="cols">
       <a class="logo" href="/" aria-label="Peel home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10L18 28H8a4 4 0 0 1-4-4z" fill="#15121d" /><path d="M28 18h-6a4 4 0 0 0-4 4v6z" fill="#8f6cff" /></svg>Peel</a>
       <div><b>Get started</b><a href="#install">Docker setup</a><a href="#demo">Watch the walkthrough</a><a href="https://github.com/Muhammad-AbdullahGhani/Peel" target="_blank" rel="noopener">GitHub repository</a><a href="#faq">Questions and limits</a></div>
-      <div><b>Explore</b><a href="#editor">The editor</a><a href="#layers">Layers</a><a href="#design">Design from a prompt</a><a href="#tools">Tools</a></div>
+      <div><b>Explore</b><a href="#editor">The editor</a><a href="#layers">Layers</a><a href="#design">Design from a prompt</a><a href="#tools">Tools</a><a href="#tech-stack">Tech stack</a></div>
       <div><b>Credits</b><span>Artwork and studio walls rendered for Peel. Brands shown are invented.</span><a href="https://commons.wikimedia.org/w/index.php?curid=192694555" target="_blank" rel="noopener">Billboard photo: Captain Galaxy, CC BY 4.0, edited</a></div>
     </div>
   </footer>
